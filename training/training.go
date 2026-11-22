@@ -5291,6 +5291,73 @@ var fieldIDToName_ExportTypicalCaseResp = map[int16]string{
 	1: "task_key",
 }
 
+type ExportPracticeTalkReq struct {
+	AcademicYear string `thrift:"academic_year,1" frugal:"1,default,string" json:"academic_year" binding:"required"`
+	Semester     string `thrift:"semester,2" frugal:"2,default,string" json:"semester" binding:"required"`
+}
+
+func NewExportPracticeTalkReq() *ExportPracticeTalkReq {
+	return &ExportPracticeTalkReq{}
+}
+
+func (p *ExportPracticeTalkReq) InitDefault() {
+}
+
+func (p *ExportPracticeTalkReq) GetAcademicYear() (v string) {
+	return p.AcademicYear
+}
+
+func (p *ExportPracticeTalkReq) GetSemester() (v string) {
+	return p.Semester
+}
+func (p *ExportPracticeTalkReq) SetAcademicYear(val string) {
+	p.AcademicYear = val
+}
+func (p *ExportPracticeTalkReq) SetSemester(val string) {
+	p.Semester = val
+}
+
+func (p *ExportPracticeTalkReq) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("ExportPracticeTalkReq(%+v)", *p)
+}
+
+var fieldIDToName_ExportPracticeTalkReq = map[int16]string{
+	1: "academic_year",
+	2: "semester",
+}
+
+type ExportPracticeTalkResp struct {
+	TaskKey string `thrift:"task_key,1" frugal:"1,default,string" json:"task_key"`
+}
+
+func NewExportPracticeTalkResp() *ExportPracticeTalkResp {
+	return &ExportPracticeTalkResp{}
+}
+
+func (p *ExportPracticeTalkResp) InitDefault() {
+}
+
+func (p *ExportPracticeTalkResp) GetTaskKey() (v string) {
+	return p.TaskKey
+}
+func (p *ExportPracticeTalkResp) SetTaskKey(val string) {
+	p.TaskKey = val
+}
+
+func (p *ExportPracticeTalkResp) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("ExportPracticeTalkResp(%+v)", *p)
+}
+
+var fieldIDToName_ExportPracticeTalkResp = map[int16]string{
+	1: "task_key",
+}
+
 type UploadTrainingCourseCaseReq struct {
 	UploadId         string `thrift:"upload_id,1" frugal:"1,default,string" json:"upload_id" binding:"required"`
 	TrainingCourseId int32  `thrift:"training_course_id,2" frugal:"2,default,i32" json:"training_course_id" binding:"required"`
@@ -9700,6 +9767,8 @@ type Trainingservice interface {
 
 	ExportTypicalCase(ctx context.Context, req *ExportTypicalCaseReq) (r *ExportTypicalCaseResp, err error)
 
+	ExportPracticeTalk(ctx context.Context, req *ExportPracticeTalkReq) (r *ExportPracticeTalkResp, err error)
+
 	UploadTrainingCourseSource(ctx context.Context, req *UploadTrainingCourseSourceReq) (r *UploadTrainingCourseSourceResp, err error)
 
 	ListTrainingCourseFileHistory(ctx context.Context, req *ListTrainingCourseFileHistoryReq) (r *ListTrainingCourseFileHistoryResp, err error)
@@ -11390,6 +11459,82 @@ func (p *TrainingserviceExportTypicalCaseResult) String() string {
 }
 
 var fieldIDToName_TrainingserviceExportTypicalCaseResult = map[int16]string{
+	0: "success",
+}
+
+type TrainingserviceExportPracticeTalkArgs struct {
+	Req *ExportPracticeTalkReq `thrift:"req,1" frugal:"1,default,ExportPracticeTalkReq" json:"req"`
+}
+
+func NewTrainingserviceExportPracticeTalkArgs() *TrainingserviceExportPracticeTalkArgs {
+	return &TrainingserviceExportPracticeTalkArgs{}
+}
+
+func (p *TrainingserviceExportPracticeTalkArgs) InitDefault() {
+}
+
+var TrainingserviceExportPracticeTalkArgs_Req_DEFAULT *ExportPracticeTalkReq
+
+func (p *TrainingserviceExportPracticeTalkArgs) GetReq() (v *ExportPracticeTalkReq) {
+	if !p.IsSetReq() {
+		return TrainingserviceExportPracticeTalkArgs_Req_DEFAULT
+	}
+	return p.Req
+}
+func (p *TrainingserviceExportPracticeTalkArgs) SetReq(val *ExportPracticeTalkReq) {
+	p.Req = val
+}
+
+func (p *TrainingserviceExportPracticeTalkArgs) IsSetReq() bool {
+	return p.Req != nil
+}
+
+func (p *TrainingserviceExportPracticeTalkArgs) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("TrainingserviceExportPracticeTalkArgs(%+v)", *p)
+}
+
+var fieldIDToName_TrainingserviceExportPracticeTalkArgs = map[int16]string{
+	1: "req",
+}
+
+type TrainingserviceExportPracticeTalkResult struct {
+	Success *ExportPracticeTalkResp `thrift:"success,0,optional" frugal:"0,optional,ExportPracticeTalkResp" json:"success,omitempty"`
+}
+
+func NewTrainingserviceExportPracticeTalkResult() *TrainingserviceExportPracticeTalkResult {
+	return &TrainingserviceExportPracticeTalkResult{}
+}
+
+func (p *TrainingserviceExportPracticeTalkResult) InitDefault() {
+}
+
+var TrainingserviceExportPracticeTalkResult_Success_DEFAULT *ExportPracticeTalkResp
+
+func (p *TrainingserviceExportPracticeTalkResult) GetSuccess() (v *ExportPracticeTalkResp) {
+	if !p.IsSetSuccess() {
+		return TrainingserviceExportPracticeTalkResult_Success_DEFAULT
+	}
+	return p.Success
+}
+func (p *TrainingserviceExportPracticeTalkResult) SetSuccess(x interface{}) {
+	p.Success = x.(*ExportPracticeTalkResp)
+}
+
+func (p *TrainingserviceExportPracticeTalkResult) IsSetSuccess() bool {
+	return p.Success != nil
+}
+
+func (p *TrainingserviceExportPracticeTalkResult) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("TrainingserviceExportPracticeTalkResult(%+v)", *p)
+}
+
+var fieldIDToName_TrainingserviceExportPracticeTalkResult = map[int16]string{
 	0: "success",
 }
 

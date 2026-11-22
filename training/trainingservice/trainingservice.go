@@ -160,6 +160,13 @@ var serviceMethods = map[string]kitex.MethodInfo{
 		false,
 		kitex.WithStreamingMode(kitex.StreamingNone),
 	),
+	"ExportPracticeTalk": kitex.NewMethodInfo(
+		exportPracticeTalkHandler,
+		newTrainingserviceExportPracticeTalkArgs,
+		newTrainingserviceExportPracticeTalkResult,
+		false,
+		kitex.WithStreamingMode(kitex.StreamingNone),
+	),
 	"UploadTrainingCourseSource": kitex.NewMethodInfo(
 		uploadTrainingCourseSourceHandler,
 		newTrainingserviceUploadTrainingCourseSourceArgs,
@@ -938,6 +945,24 @@ func newTrainingserviceExportTypicalCaseArgs() interface{} {
 
 func newTrainingserviceExportTypicalCaseResult() interface{} {
 	return training.NewTrainingserviceExportTypicalCaseResult()
+}
+
+func exportPracticeTalkHandler(ctx context.Context, handler interface{}, arg, result interface{}) error {
+	realArg := arg.(*training.TrainingserviceExportPracticeTalkArgs)
+	realResult := result.(*training.TrainingserviceExportPracticeTalkResult)
+	success, err := handler.(training.Trainingservice).ExportPracticeTalk(ctx, realArg.Req)
+	if err != nil {
+		return err
+	}
+	realResult.Success = success
+	return nil
+}
+func newTrainingserviceExportPracticeTalkArgs() interface{} {
+	return training.NewTrainingserviceExportPracticeTalkArgs()
+}
+
+func newTrainingserviceExportPracticeTalkResult() interface{} {
+	return training.NewTrainingserviceExportPracticeTalkResult()
 }
 
 func uploadTrainingCourseSourceHandler(ctx context.Context, handler interface{}, arg, result interface{}) error {
@@ -2019,6 +2044,16 @@ func (p *kClient) ExportTypicalCase(ctx context.Context, req *training.ExportTyp
 	_args.Req = req
 	var _result training.TrainingserviceExportTypicalCaseResult
 	if err = p.c.Call(ctx, "ExportTypicalCase", &_args, &_result); err != nil {
+		return
+	}
+	return _result.GetSuccess(), nil
+}
+
+func (p *kClient) ExportPracticeTalk(ctx context.Context, req *training.ExportPracticeTalkReq) (r *training.ExportPracticeTalkResp, err error) {
+	var _args training.TrainingserviceExportPracticeTalkArgs
+	_args.Req = req
+	var _result training.TrainingserviceExportPracticeTalkResult
+	if err = p.c.Call(ctx, "ExportPracticeTalk", &_args, &_result); err != nil {
 		return
 	}
 	return _result.GetSuccess(), nil

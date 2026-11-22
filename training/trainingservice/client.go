@@ -32,6 +32,7 @@ type Client interface {
 	ExportTrainingCourseCase(ctx context.Context, req *training.ExportTrainingCourseCaseReq, callOptions ...callopt.Option) (r *training.ExportTrainingCourseCaseResp, err error)
 	UploadTypicalCase(ctx context.Context, req *training.UploadTypicalCaseReq, callOptions ...callopt.Option) (r *training.UploadTypicalCaseResp, err error)
 	ExportTypicalCase(ctx context.Context, req *training.ExportTypicalCaseReq, callOptions ...callopt.Option) (r *training.ExportTypicalCaseResp, err error)
+	ExportPracticeTalk(ctx context.Context, req *training.ExportPracticeTalkReq, callOptions ...callopt.Option) (r *training.ExportPracticeTalkResp, err error)
 	UploadTrainingCourseSource(ctx context.Context, req *training.UploadTrainingCourseSourceReq, callOptions ...callopt.Option) (r *training.UploadTrainingCourseSourceResp, err error)
 	ListTrainingCourseFileHistory(ctx context.Context, req *training.ListTrainingCourseFileHistoryReq, callOptions ...callopt.Option) (r *training.ListTrainingCourseFileHistoryResp, err error)
 	GetTrainingCourseFileHistoryFile(ctx context.Context, req *training.GetTrainingCourseFileHistoryFileReq, callOptions ...callopt.Option) (r *training.GetTrainingCourseFileHistoryFileResp, err error)
@@ -214,6 +215,11 @@ func (p *kTrainingserviceClient) UploadTypicalCase(ctx context.Context, req *tra
 func (p *kTrainingserviceClient) ExportTypicalCase(ctx context.Context, req *training.ExportTypicalCaseReq, callOptions ...callopt.Option) (r *training.ExportTypicalCaseResp, err error) {
 	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
 	return p.kClient.ExportTypicalCase(ctx, req)
+}
+
+func (p *kTrainingserviceClient) ExportPracticeTalk(ctx context.Context, req *training.ExportPracticeTalkReq, callOptions ...callopt.Option) (r *training.ExportPracticeTalkResp, err error) {
+	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
+	return p.kClient.ExportPracticeTalk(ctx, req)
 }
 
 func (p *kTrainingserviceClient) UploadTrainingCourseSource(ctx context.Context, req *training.UploadTrainingCourseSourceReq, callOptions ...callopt.Option) (r *training.UploadTrainingCourseSourceResp, err error) {

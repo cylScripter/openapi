@@ -111,6 +111,11 @@ func ExportTypicalCase(ctx context.Context, req *training.ExportTypicalCaseReq, 
 	return clients.ExportTypicalCase(ctx, req)
 }
 
+func ExportPracticeTalk(ctx context.Context, req *training.ExportPracticeTalkReq, callOptions ...client.Option) (resp *training.ExportPracticeTalkResp, err error) {
+	clients := MustNewClient("training", callOptions...)
+	return clients.ExportPracticeTalk(ctx, req)
+}
+
 func UploadTrainingCourseSource(ctx context.Context, req *training.UploadTrainingCourseSourceReq, callOptions ...client.Option) (resp *training.UploadTrainingCourseSourceResp, err error) {
 	clients := MustNewClient("training", callOptions...)
 	return clients.UploadTrainingCourseSource(ctx, req)
