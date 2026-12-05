@@ -837,6 +837,73 @@ var fieldIDToName_ExportPracticeDataTableResp = map[int16]string{
 	1: "task_key",
 }
 
+type ExportPracticeMaterialRegisterReq struct {
+	AcademicYear string `thrift:"academic_year,1" frugal:"1,default,string" json:"academic_year"`
+	Semester     string `thrift:"semester,2" frugal:"2,default,string" json:"semester"`
+}
+
+func NewExportPracticeMaterialRegisterReq() *ExportPracticeMaterialRegisterReq {
+	return &ExportPracticeMaterialRegisterReq{}
+}
+
+func (p *ExportPracticeMaterialRegisterReq) InitDefault() {
+}
+
+func (p *ExportPracticeMaterialRegisterReq) GetAcademicYear() (v string) {
+	return p.AcademicYear
+}
+
+func (p *ExportPracticeMaterialRegisterReq) GetSemester() (v string) {
+	return p.Semester
+}
+func (p *ExportPracticeMaterialRegisterReq) SetAcademicYear(val string) {
+	p.AcademicYear = val
+}
+func (p *ExportPracticeMaterialRegisterReq) SetSemester(val string) {
+	p.Semester = val
+}
+
+func (p *ExportPracticeMaterialRegisterReq) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("ExportPracticeMaterialRegisterReq(%+v)", *p)
+}
+
+var fieldIDToName_ExportPracticeMaterialRegisterReq = map[int16]string{
+	1: "academic_year",
+	2: "semester",
+}
+
+type ExportPracticeMaterialRegisterResp struct {
+	TaskKey string `thrift:"task_key,1" frugal:"1,default,string" json:"task_key"`
+}
+
+func NewExportPracticeMaterialRegisterResp() *ExportPracticeMaterialRegisterResp {
+	return &ExportPracticeMaterialRegisterResp{}
+}
+
+func (p *ExportPracticeMaterialRegisterResp) InitDefault() {
+}
+
+func (p *ExportPracticeMaterialRegisterResp) GetTaskKey() (v string) {
+	return p.TaskKey
+}
+func (p *ExportPracticeMaterialRegisterResp) SetTaskKey(val string) {
+	p.TaskKey = val
+}
+
+func (p *ExportPracticeMaterialRegisterResp) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("ExportPracticeMaterialRegisterResp(%+v)", *p)
+}
+
+var fieldIDToName_ExportPracticeMaterialRegisterResp = map[int16]string{
+	1: "task_key",
+}
+
 type UploadEvaluationSignReq struct {
 	UploadId           string `thrift:"upload_id,1" frugal:"1,default,string" json:"upload_id"`
 	EvaluationSignType int32  `thrift:"evaluation_sign_type,2" frugal:"2,default,i32" json:"evaluation_sign_type"`
@@ -9864,6 +9931,8 @@ type Trainingservice interface {
 	ExportPracticeDataTable(ctx context.Context, req *ExportPracticeDataTableReq) (r *ExportPracticeDataTableResp, err error)
 
 	ExportPracticeProcessDataTable(ctx context.Context, req *ExportPracticeProcessDataTableReq) (r *ExportPracticeProcessDataTableResp, err error)
+
+	ExportPracticeMaterialRegister(ctx context.Context, req *ExportPracticeMaterialRegisterReq) (r *ExportPracticeMaterialRegisterResp, err error)
 }
 
 type TrainingserviceSubmitPracticeTalkArgs struct {
@@ -15183,5 +15252,81 @@ func (p *TrainingserviceExportPracticeProcessDataTableResult) String() string {
 }
 
 var fieldIDToName_TrainingserviceExportPracticeProcessDataTableResult = map[int16]string{
+	0: "success",
+}
+
+type TrainingserviceExportPracticeMaterialRegisterArgs struct {
+	Req *ExportPracticeMaterialRegisterReq `thrift:"req,1" frugal:"1,default,ExportPracticeMaterialRegisterReq" json:"req"`
+}
+
+func NewTrainingserviceExportPracticeMaterialRegisterArgs() *TrainingserviceExportPracticeMaterialRegisterArgs {
+	return &TrainingserviceExportPracticeMaterialRegisterArgs{}
+}
+
+func (p *TrainingserviceExportPracticeMaterialRegisterArgs) InitDefault() {
+}
+
+var TrainingserviceExportPracticeMaterialRegisterArgs_Req_DEFAULT *ExportPracticeMaterialRegisterReq
+
+func (p *TrainingserviceExportPracticeMaterialRegisterArgs) GetReq() (v *ExportPracticeMaterialRegisterReq) {
+	if !p.IsSetReq() {
+		return TrainingserviceExportPracticeMaterialRegisterArgs_Req_DEFAULT
+	}
+	return p.Req
+}
+func (p *TrainingserviceExportPracticeMaterialRegisterArgs) SetReq(val *ExportPracticeMaterialRegisterReq) {
+	p.Req = val
+}
+
+func (p *TrainingserviceExportPracticeMaterialRegisterArgs) IsSetReq() bool {
+	return p.Req != nil
+}
+
+func (p *TrainingserviceExportPracticeMaterialRegisterArgs) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("TrainingserviceExportPracticeMaterialRegisterArgs(%+v)", *p)
+}
+
+var fieldIDToName_TrainingserviceExportPracticeMaterialRegisterArgs = map[int16]string{
+	1: "req",
+}
+
+type TrainingserviceExportPracticeMaterialRegisterResult struct {
+	Success *ExportPracticeMaterialRegisterResp `thrift:"success,0,optional" frugal:"0,optional,ExportPracticeMaterialRegisterResp" json:"success,omitempty"`
+}
+
+func NewTrainingserviceExportPracticeMaterialRegisterResult() *TrainingserviceExportPracticeMaterialRegisterResult {
+	return &TrainingserviceExportPracticeMaterialRegisterResult{}
+}
+
+func (p *TrainingserviceExportPracticeMaterialRegisterResult) InitDefault() {
+}
+
+var TrainingserviceExportPracticeMaterialRegisterResult_Success_DEFAULT *ExportPracticeMaterialRegisterResp
+
+func (p *TrainingserviceExportPracticeMaterialRegisterResult) GetSuccess() (v *ExportPracticeMaterialRegisterResp) {
+	if !p.IsSetSuccess() {
+		return TrainingserviceExportPracticeMaterialRegisterResult_Success_DEFAULT
+	}
+	return p.Success
+}
+func (p *TrainingserviceExportPracticeMaterialRegisterResult) SetSuccess(x interface{}) {
+	p.Success = x.(*ExportPracticeMaterialRegisterResp)
+}
+
+func (p *TrainingserviceExportPracticeMaterialRegisterResult) IsSetSuccess() bool {
+	return p.Success != nil
+}
+
+func (p *TrainingserviceExportPracticeMaterialRegisterResult) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("TrainingserviceExportPracticeMaterialRegisterResult(%+v)", *p)
+}
+
+var fieldIDToName_TrainingserviceExportPracticeMaterialRegisterResult = map[int16]string{
 	0: "success",
 }

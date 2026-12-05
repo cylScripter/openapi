@@ -503,6 +503,13 @@ var serviceMethods = map[string]kitex.MethodInfo{
 		false,
 		kitex.WithStreamingMode(kitex.StreamingNone),
 	),
+	"ExportPracticeMaterialRegister": kitex.NewMethodInfo(
+		exportPracticeMaterialRegisterHandler,
+		newTrainingserviceExportPracticeMaterialRegisterArgs,
+		newTrainingserviceExportPracticeMaterialRegisterResult,
+		false,
+		kitex.WithStreamingMode(kitex.StreamingNone),
+	),
 }
 
 var (
@@ -1829,6 +1836,24 @@ func newTrainingserviceExportPracticeProcessDataTableResult() interface{} {
 	return training.NewTrainingserviceExportPracticeProcessDataTableResult()
 }
 
+func exportPracticeMaterialRegisterHandler(ctx context.Context, handler interface{}, arg, result interface{}) error {
+	realArg := arg.(*training.TrainingserviceExportPracticeMaterialRegisterArgs)
+	realResult := result.(*training.TrainingserviceExportPracticeMaterialRegisterResult)
+	success, err := handler.(training.Trainingservice).ExportPracticeMaterialRegister(ctx, realArg.Req)
+	if err != nil {
+		return err
+	}
+	realResult.Success = success
+	return nil
+}
+func newTrainingserviceExportPracticeMaterialRegisterArgs() interface{} {
+	return training.NewTrainingserviceExportPracticeMaterialRegisterArgs()
+}
+
+func newTrainingserviceExportPracticeMaterialRegisterResult() interface{} {
+	return training.NewTrainingserviceExportPracticeMaterialRegisterResult()
+}
+
 type kClient struct {
 	c client.Client
 }
@@ -2534,6 +2559,16 @@ func (p *kClient) ExportPracticeProcessDataTable(ctx context.Context, req *train
 	_args.Req = req
 	var _result training.TrainingserviceExportPracticeProcessDataTableResult
 	if err = p.c.Call(ctx, "ExportPracticeProcessDataTable", &_args, &_result); err != nil {
+		return
+	}
+	return _result.GetSuccess(), nil
+}
+
+func (p *kClient) ExportPracticeMaterialRegister(ctx context.Context, req *training.ExportPracticeMaterialRegisterReq) (r *training.ExportPracticeMaterialRegisterResp, err error) {
+	var _args training.TrainingserviceExportPracticeMaterialRegisterArgs
+	_args.Req = req
+	var _result training.TrainingserviceExportPracticeMaterialRegisterResult
+	if err = p.c.Call(ctx, "ExportPracticeMaterialRegister", &_args, &_result); err != nil {
 		return
 	}
 	return _result.GetSuccess(), nil

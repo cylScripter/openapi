@@ -81,6 +81,7 @@ type Client interface {
 	UploadEvaluationSign(ctx context.Context, req *training.UploadEvaluationSignReq, callOptions ...callopt.Option) (r *training.UploadEvaluationSignResp, err error)
 	ExportPracticeDataTable(ctx context.Context, req *training.ExportPracticeDataTableReq, callOptions ...callopt.Option) (r *training.ExportPracticeDataTableResp, err error)
 	ExportPracticeProcessDataTable(ctx context.Context, req *training.ExportPracticeProcessDataTableReq, callOptions ...callopt.Option) (r *training.ExportPracticeProcessDataTableResp, err error)
+	ExportPracticeMaterialRegister(ctx context.Context, req *training.ExportPracticeMaterialRegisterReq, callOptions ...callopt.Option) (r *training.ExportPracticeMaterialRegisterResp, err error)
 }
 
 // NewClient creates a client for the service defined in IDL.
@@ -460,4 +461,9 @@ func (p *kTrainingserviceClient) ExportPracticeDataTable(ctx context.Context, re
 func (p *kTrainingserviceClient) ExportPracticeProcessDataTable(ctx context.Context, req *training.ExportPracticeProcessDataTableReq, callOptions ...callopt.Option) (r *training.ExportPracticeProcessDataTableResp, err error) {
 	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
 	return p.kClient.ExportPracticeProcessDataTable(ctx, req)
+}
+
+func (p *kTrainingserviceClient) ExportPracticeMaterialRegister(ctx context.Context, req *training.ExportPracticeMaterialRegisterReq, callOptions ...callopt.Option) (r *training.ExportPracticeMaterialRegisterResp, err error) {
+	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
+	return p.kClient.ExportPracticeMaterialRegister(ctx, req)
 }

@@ -355,3 +355,8 @@ func ExportPracticeProcessDataTable(ctx context.Context, req *training.ExportPra
 	clients := MustNewClient("training", callOptions...)
 	return clients.ExportPracticeProcessDataTable(ctx, req)
 }
+
+func ExportPracticeMaterialRegister(ctx context.Context, req *training.ExportPracticeMaterialRegisterReq, callOptions ...client.Option) (resp *training.ExportPracticeMaterialRegisterResp, err error) {
+	clients := MustNewClient("training", callOptions...)
+	return clients.ExportPracticeMaterialRegister(ctx, req)
+}
