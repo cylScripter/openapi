@@ -510,6 +510,20 @@ var serviceMethods = map[string]kitex.MethodInfo{
 		false,
 		kitex.WithStreamingMode(kitex.StreamingNone),
 	),
+	"FillPracticeLog": kitex.NewMethodInfo(
+		fillPracticeLogHandler,
+		newTrainingserviceFillPracticeLogArgs,
+		newTrainingserviceFillPracticeLogResult,
+		false,
+		kitex.WithStreamingMode(kitex.StreamingNone),
+	),
+	"ExportPracticeLog": kitex.NewMethodInfo(
+		exportPracticeLogHandler,
+		newTrainingserviceExportPracticeLogArgs,
+		newTrainingserviceExportPracticeLogResult,
+		false,
+		kitex.WithStreamingMode(kitex.StreamingNone),
+	),
 }
 
 var (
@@ -1854,6 +1868,42 @@ func newTrainingserviceExportPracticeMaterialRegisterResult() interface{} {
 	return training.NewTrainingserviceExportPracticeMaterialRegisterResult()
 }
 
+func fillPracticeLogHandler(ctx context.Context, handler interface{}, arg, result interface{}) error {
+	realArg := arg.(*training.TrainingserviceFillPracticeLogArgs)
+	realResult := result.(*training.TrainingserviceFillPracticeLogResult)
+	success, err := handler.(training.Trainingservice).FillPracticeLog(ctx, realArg.Req)
+	if err != nil {
+		return err
+	}
+	realResult.Success = success
+	return nil
+}
+func newTrainingserviceFillPracticeLogArgs() interface{} {
+	return training.NewTrainingserviceFillPracticeLogArgs()
+}
+
+func newTrainingserviceFillPracticeLogResult() interface{} {
+	return training.NewTrainingserviceFillPracticeLogResult()
+}
+
+func exportPracticeLogHandler(ctx context.Context, handler interface{}, arg, result interface{}) error {
+	realArg := arg.(*training.TrainingserviceExportPracticeLogArgs)
+	realResult := result.(*training.TrainingserviceExportPracticeLogResult)
+	success, err := handler.(training.Trainingservice).ExportPracticeLog(ctx, realArg.Req)
+	if err != nil {
+		return err
+	}
+	realResult.Success = success
+	return nil
+}
+func newTrainingserviceExportPracticeLogArgs() interface{} {
+	return training.NewTrainingserviceExportPracticeLogArgs()
+}
+
+func newTrainingserviceExportPracticeLogResult() interface{} {
+	return training.NewTrainingserviceExportPracticeLogResult()
+}
+
 type kClient struct {
 	c client.Client
 }
@@ -2569,6 +2619,26 @@ func (p *kClient) ExportPracticeMaterialRegister(ctx context.Context, req *train
 	_args.Req = req
 	var _result training.TrainingserviceExportPracticeMaterialRegisterResult
 	if err = p.c.Call(ctx, "ExportPracticeMaterialRegister", &_args, &_result); err != nil {
+		return
+	}
+	return _result.GetSuccess(), nil
+}
+
+func (p *kClient) FillPracticeLog(ctx context.Context, req *training.FillPracticeLogReq) (r *training.FillPracticeLogResp, err error) {
+	var _args training.TrainingserviceFillPracticeLogArgs
+	_args.Req = req
+	var _result training.TrainingserviceFillPracticeLogResult
+	if err = p.c.Call(ctx, "FillPracticeLog", &_args, &_result); err != nil {
+		return
+	}
+	return _result.GetSuccess(), nil
+}
+
+func (p *kClient) ExportPracticeLog(ctx context.Context, req *training.ExportPracticeLogReq) (r *training.ExportPracticeLogResp, err error) {
+	var _args training.TrainingserviceExportPracticeLogArgs
+	_args.Req = req
+	var _result training.TrainingserviceExportPracticeLogResult
+	if err = p.c.Call(ctx, "ExportPracticeLog", &_args, &_result); err != nil {
 		return
 	}
 	return _result.GetSuccess(), nil

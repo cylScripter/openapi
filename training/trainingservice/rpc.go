@@ -360,3 +360,13 @@ func ExportPracticeMaterialRegister(ctx context.Context, req *training.ExportPra
 	clients := MustNewClient("training", callOptions...)
 	return clients.ExportPracticeMaterialRegister(ctx, req)
 }
+
+func FillPracticeLog(ctx context.Context, req *training.FillPracticeLogReq, callOptions ...client.Option) (resp *training.FillPracticeLogResp, err error) {
+	clients := MustNewClient("training", callOptions...)
+	return clients.FillPracticeLog(ctx, req)
+}
+
+func ExportPracticeLog(ctx context.Context, req *training.ExportPracticeLogReq, callOptions ...client.Option) (resp *training.ExportPracticeLogResp, err error) {
+	clients := MustNewClient("training", callOptions...)
+	return clients.ExportPracticeLog(ctx, req)
+}

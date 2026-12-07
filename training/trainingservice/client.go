@@ -82,6 +82,8 @@ type Client interface {
 	ExportPracticeDataTable(ctx context.Context, req *training.ExportPracticeDataTableReq, callOptions ...callopt.Option) (r *training.ExportPracticeDataTableResp, err error)
 	ExportPracticeProcessDataTable(ctx context.Context, req *training.ExportPracticeProcessDataTableReq, callOptions ...callopt.Option) (r *training.ExportPracticeProcessDataTableResp, err error)
 	ExportPracticeMaterialRegister(ctx context.Context, req *training.ExportPracticeMaterialRegisterReq, callOptions ...callopt.Option) (r *training.ExportPracticeMaterialRegisterResp, err error)
+	FillPracticeLog(ctx context.Context, req *training.FillPracticeLogReq, callOptions ...callopt.Option) (r *training.FillPracticeLogResp, err error)
+	ExportPracticeLog(ctx context.Context, req *training.ExportPracticeLogReq, callOptions ...callopt.Option) (r *training.ExportPracticeLogResp, err error)
 }
 
 // NewClient creates a client for the service defined in IDL.
@@ -466,4 +468,14 @@ func (p *kTrainingserviceClient) ExportPracticeProcessDataTable(ctx context.Cont
 func (p *kTrainingserviceClient) ExportPracticeMaterialRegister(ctx context.Context, req *training.ExportPracticeMaterialRegisterReq, callOptions ...callopt.Option) (r *training.ExportPracticeMaterialRegisterResp, err error) {
 	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
 	return p.kClient.ExportPracticeMaterialRegister(ctx, req)
+}
+
+func (p *kTrainingserviceClient) FillPracticeLog(ctx context.Context, req *training.FillPracticeLogReq, callOptions ...callopt.Option) (r *training.FillPracticeLogResp, err error) {
+	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
+	return p.kClient.FillPracticeLog(ctx, req)
+}
+
+func (p *kTrainingserviceClient) ExportPracticeLog(ctx context.Context, req *training.ExportPracticeLogReq, callOptions ...callopt.Option) (r *training.ExportPracticeLogResp, err error) {
+	ctx = client.NewCtxWithCallOptions(ctx, callOptions)
+	return p.kClient.ExportPracticeLog(ctx, req)
 }

@@ -904,6 +904,186 @@ var fieldIDToName_ExportPracticeMaterialRegisterResp = map[int16]string{
 	1: "task_key",
 }
 
+type PracticeLogItem struct {
+	TrainingCourseTeacherId int32  `thrift:"training_course_teacher_id,1" frugal:"1,default,i32" json:"training_course_teacher_id"`
+	Guidance                string `thrift:"guidance,2" frugal:"2,default,string" json:"guidance"`
+	Completion              string `thrift:"completion,3" frugal:"3,default,string" json:"completion"`
+	SafetyDiscipline        string `thrift:"safety_discipline,4" frugal:"4,default,string" json:"safety_discipline"`
+}
+
+func NewPracticeLogItem() *PracticeLogItem {
+	return &PracticeLogItem{}
+}
+
+func (p *PracticeLogItem) InitDefault() {
+}
+
+func (p *PracticeLogItem) GetTrainingCourseTeacherId() (v int32) {
+	return p.TrainingCourseTeacherId
+}
+
+func (p *PracticeLogItem) GetGuidance() (v string) {
+	return p.Guidance
+}
+
+func (p *PracticeLogItem) GetCompletion() (v string) {
+	return p.Completion
+}
+
+func (p *PracticeLogItem) GetSafetyDiscipline() (v string) {
+	return p.SafetyDiscipline
+}
+func (p *PracticeLogItem) SetTrainingCourseTeacherId(val int32) {
+	p.TrainingCourseTeacherId = val
+}
+func (p *PracticeLogItem) SetGuidance(val string) {
+	p.Guidance = val
+}
+func (p *PracticeLogItem) SetCompletion(val string) {
+	p.Completion = val
+}
+func (p *PracticeLogItem) SetSafetyDiscipline(val string) {
+	p.SafetyDiscipline = val
+}
+
+func (p *PracticeLogItem) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("PracticeLogItem(%+v)", *p)
+}
+
+var fieldIDToName_PracticeLogItem = map[int16]string{
+	1: "training_course_teacher_id",
+	2: "guidance",
+	3: "completion",
+	4: "safety_discipline",
+}
+
+type FillPracticeLogReq struct {
+	TrainingCourseId int32              `thrift:"training_course_id,1" frugal:"1,default,i32" json:"training_course_id"`
+	Items            []*PracticeLogItem `thrift:"items,2" frugal:"2,default,list<PracticeLogItem>" json:"items"`
+}
+
+func NewFillPracticeLogReq() *FillPracticeLogReq {
+	return &FillPracticeLogReq{}
+}
+
+func (p *FillPracticeLogReq) InitDefault() {
+}
+
+func (p *FillPracticeLogReq) GetTrainingCourseId() (v int32) {
+	return p.TrainingCourseId
+}
+
+func (p *FillPracticeLogReq) GetItems() (v []*PracticeLogItem) {
+	return p.Items
+}
+func (p *FillPracticeLogReq) SetTrainingCourseId(val int32) {
+	p.TrainingCourseId = val
+}
+func (p *FillPracticeLogReq) SetItems(val []*PracticeLogItem) {
+	p.Items = val
+}
+
+func (p *FillPracticeLogReq) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("FillPracticeLogReq(%+v)", *p)
+}
+
+var fieldIDToName_FillPracticeLogReq = map[int16]string{
+	1: "training_course_id",
+	2: "items",
+}
+
+type FillPracticeLogResp struct {
+}
+
+func NewFillPracticeLogResp() *FillPracticeLogResp {
+	return &FillPracticeLogResp{}
+}
+
+func (p *FillPracticeLogResp) InitDefault() {
+}
+
+func (p *FillPracticeLogResp) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("FillPracticeLogResp(%+v)", *p)
+}
+
+var fieldIDToName_FillPracticeLogResp = map[int16]string{}
+
+type ExportPracticeLogReq struct {
+	AcademicYear string `thrift:"academic_year,1" frugal:"1,default,string" json:"academic_year"`
+	Semester     string `thrift:"semester,2" frugal:"2,default,string" json:"semester"`
+}
+
+func NewExportPracticeLogReq() *ExportPracticeLogReq {
+	return &ExportPracticeLogReq{}
+}
+
+func (p *ExportPracticeLogReq) InitDefault() {
+}
+
+func (p *ExportPracticeLogReq) GetAcademicYear() (v string) {
+	return p.AcademicYear
+}
+
+func (p *ExportPracticeLogReq) GetSemester() (v string) {
+	return p.Semester
+}
+func (p *ExportPracticeLogReq) SetAcademicYear(val string) {
+	p.AcademicYear = val
+}
+func (p *ExportPracticeLogReq) SetSemester(val string) {
+	p.Semester = val
+}
+
+func (p *ExportPracticeLogReq) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("ExportPracticeLogReq(%+v)", *p)
+}
+
+var fieldIDToName_ExportPracticeLogReq = map[int16]string{
+	1: "academic_year",
+	2: "semester",
+}
+
+type ExportPracticeLogResp struct {
+	TaskKey string `thrift:"task_key,1" frugal:"1,default,string" json:"task_key"`
+}
+
+func NewExportPracticeLogResp() *ExportPracticeLogResp {
+	return &ExportPracticeLogResp{}
+}
+
+func (p *ExportPracticeLogResp) InitDefault() {
+}
+
+func (p *ExportPracticeLogResp) GetTaskKey() (v string) {
+	return p.TaskKey
+}
+func (p *ExportPracticeLogResp) SetTaskKey(val string) {
+	p.TaskKey = val
+}
+
+func (p *ExportPracticeLogResp) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("ExportPracticeLogResp(%+v)", *p)
+}
+
+var fieldIDToName_ExportPracticeLogResp = map[int16]string{
+	1: "task_key",
+}
+
 type UploadEvaluationSignReq struct {
 	UploadId           string `thrift:"upload_id,1" frugal:"1,default,string" json:"upload_id"`
 	EvaluationSignType int32  `thrift:"evaluation_sign_type,2" frugal:"2,default,i32" json:"evaluation_sign_type"`
@@ -6311,6 +6491,9 @@ type TrainingCourseTeacherOne struct {
 	MainTeacher      string     `thrift:"main_teacher,13" frugal:"13,default,string" json:"main_teacher"`
 	AssistantTeacher string     `thrift:"assistant_teacher,14" frugal:"14,default,string" json:"assistant_teacher"`
 	StudentNumber    int32      `thrift:"student_number,15" frugal:"15,default,i32" json:"student_number"`
+	Guidance         string     `thrift:"guidance,16" frugal:"16,default,string" json:"guidance"`
+	Completion       string     `thrift:"completion,17" frugal:"17,default,string" json:"completion"`
+	SafetyDiscipline string     `thrift:"safety_discipline,18" frugal:"18,default,string" json:"safety_discipline"`
 }
 
 func NewTrainingCourseTeacherOne() *TrainingCourseTeacherOne {
@@ -6379,6 +6562,18 @@ func (p *TrainingCourseTeacherOne) GetAssistantTeacher() (v string) {
 func (p *TrainingCourseTeacherOne) GetStudentNumber() (v int32) {
 	return p.StudentNumber
 }
+
+func (p *TrainingCourseTeacherOne) GetGuidance() (v string) {
+	return p.Guidance
+}
+
+func (p *TrainingCourseTeacherOne) GetCompletion() (v string) {
+	return p.Completion
+}
+
+func (p *TrainingCourseTeacherOne) GetSafetyDiscipline() (v string) {
+	return p.SafetyDiscipline
+}
 func (p *TrainingCourseTeacherOne) SetId(val int32) {
 	p.Id = val
 }
@@ -6424,6 +6619,15 @@ func (p *TrainingCourseTeacherOne) SetAssistantTeacher(val string) {
 func (p *TrainingCourseTeacherOne) SetStudentNumber(val int32) {
 	p.StudentNumber = val
 }
+func (p *TrainingCourseTeacherOne) SetGuidance(val string) {
+	p.Guidance = val
+}
+func (p *TrainingCourseTeacherOne) SetCompletion(val string) {
+	p.Completion = val
+}
+func (p *TrainingCourseTeacherOne) SetSafetyDiscipline(val string) {
+	p.SafetyDiscipline = val
+}
 
 func (p *TrainingCourseTeacherOne) String() string {
 	if p == nil {
@@ -6448,6 +6652,9 @@ var fieldIDToName_TrainingCourseTeacherOne = map[int16]string{
 	13: "main_teacher",
 	14: "assistant_teacher",
 	15: "student_number",
+	16: "guidance",
+	17: "completion",
+	18: "safety_discipline",
 }
 
 type GetTrainingCourseListReq struct {
@@ -7417,6 +7624,9 @@ type ModelTrainingCourseTeacher struct {
 	FillTeacher      string `thrift:"fill_teacher,14" frugal:"14,default,string" json:"fill_teacher" gorm:"column:fill_teacher"`
 	Date             string `thrift:"date,15" frugal:"15,default,string" json:"date" gorm:"column:date"`
 	FillTime         int32  `thrift:"fill_time,16" frugal:"16,default,i32" json:"fill_time" gorm:"column:fill_time"`
+	Guidance         string `thrift:"guidance,17" frugal:"17,default,string" json:"guidance" gorm:"column:guidance;type:text"`
+	Completion       string `thrift:"completion,18" frugal:"18,default,string" json:"completion" gorm:"column:completion;type:text"`
+	SafetyDiscipline string `thrift:"safety_discipline,19" frugal:"19,default,string" json:"safety_discipline" gorm:"column:safety_discipline;type:text"`
 }
 
 func NewModelTrainingCourseTeacher() *ModelTrainingCourseTeacher {
@@ -7485,6 +7695,18 @@ func (p *ModelTrainingCourseTeacher) GetDate() (v string) {
 func (p *ModelTrainingCourseTeacher) GetFillTime() (v int32) {
 	return p.FillTime
 }
+
+func (p *ModelTrainingCourseTeacher) GetGuidance() (v string) {
+	return p.Guidance
+}
+
+func (p *ModelTrainingCourseTeacher) GetCompletion() (v string) {
+	return p.Completion
+}
+
+func (p *ModelTrainingCourseTeacher) GetSafetyDiscipline() (v string) {
+	return p.SafetyDiscipline
+}
 func (p *ModelTrainingCourseTeacher) SetId(val int32) {
 	p.Id = val
 }
@@ -7530,6 +7752,15 @@ func (p *ModelTrainingCourseTeacher) SetDate(val string) {
 func (p *ModelTrainingCourseTeacher) SetFillTime(val int32) {
 	p.FillTime = val
 }
+func (p *ModelTrainingCourseTeacher) SetGuidance(val string) {
+	p.Guidance = val
+}
+func (p *ModelTrainingCourseTeacher) SetCompletion(val string) {
+	p.Completion = val
+}
+func (p *ModelTrainingCourseTeacher) SetSafetyDiscipline(val string) {
+	p.SafetyDiscipline = val
+}
 
 func (p *ModelTrainingCourseTeacher) String() string {
 	if p == nil {
@@ -7554,6 +7785,9 @@ var fieldIDToName_ModelTrainingCourseTeacher = map[int16]string{
 	14: "fill_teacher",
 	15: "date",
 	16: "fill_time",
+	17: "guidance",
+	18: "completion",
+	19: "safety_discipline",
 }
 
 type ModelMajor struct {
@@ -9933,6 +10167,10 @@ type Trainingservice interface {
 	ExportPracticeProcessDataTable(ctx context.Context, req *ExportPracticeProcessDataTableReq) (r *ExportPracticeProcessDataTableResp, err error)
 
 	ExportPracticeMaterialRegister(ctx context.Context, req *ExportPracticeMaterialRegisterReq) (r *ExportPracticeMaterialRegisterResp, err error)
+
+	FillPracticeLog(ctx context.Context, req *FillPracticeLogReq) (r *FillPracticeLogResp, err error)
+
+	ExportPracticeLog(ctx context.Context, req *ExportPracticeLogReq) (r *ExportPracticeLogResp, err error)
 }
 
 type TrainingserviceSubmitPracticeTalkArgs struct {
@@ -15328,5 +15566,157 @@ func (p *TrainingserviceExportPracticeMaterialRegisterResult) String() string {
 }
 
 var fieldIDToName_TrainingserviceExportPracticeMaterialRegisterResult = map[int16]string{
+	0: "success",
+}
+
+type TrainingserviceFillPracticeLogArgs struct {
+	Req *FillPracticeLogReq `thrift:"req,1" frugal:"1,default,FillPracticeLogReq" json:"req"`
+}
+
+func NewTrainingserviceFillPracticeLogArgs() *TrainingserviceFillPracticeLogArgs {
+	return &TrainingserviceFillPracticeLogArgs{}
+}
+
+func (p *TrainingserviceFillPracticeLogArgs) InitDefault() {
+}
+
+var TrainingserviceFillPracticeLogArgs_Req_DEFAULT *FillPracticeLogReq
+
+func (p *TrainingserviceFillPracticeLogArgs) GetReq() (v *FillPracticeLogReq) {
+	if !p.IsSetReq() {
+		return TrainingserviceFillPracticeLogArgs_Req_DEFAULT
+	}
+	return p.Req
+}
+func (p *TrainingserviceFillPracticeLogArgs) SetReq(val *FillPracticeLogReq) {
+	p.Req = val
+}
+
+func (p *TrainingserviceFillPracticeLogArgs) IsSetReq() bool {
+	return p.Req != nil
+}
+
+func (p *TrainingserviceFillPracticeLogArgs) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("TrainingserviceFillPracticeLogArgs(%+v)", *p)
+}
+
+var fieldIDToName_TrainingserviceFillPracticeLogArgs = map[int16]string{
+	1: "req",
+}
+
+type TrainingserviceFillPracticeLogResult struct {
+	Success *FillPracticeLogResp `thrift:"success,0,optional" frugal:"0,optional,FillPracticeLogResp" json:"success,omitempty"`
+}
+
+func NewTrainingserviceFillPracticeLogResult() *TrainingserviceFillPracticeLogResult {
+	return &TrainingserviceFillPracticeLogResult{}
+}
+
+func (p *TrainingserviceFillPracticeLogResult) InitDefault() {
+}
+
+var TrainingserviceFillPracticeLogResult_Success_DEFAULT *FillPracticeLogResp
+
+func (p *TrainingserviceFillPracticeLogResult) GetSuccess() (v *FillPracticeLogResp) {
+	if !p.IsSetSuccess() {
+		return TrainingserviceFillPracticeLogResult_Success_DEFAULT
+	}
+	return p.Success
+}
+func (p *TrainingserviceFillPracticeLogResult) SetSuccess(x interface{}) {
+	p.Success = x.(*FillPracticeLogResp)
+}
+
+func (p *TrainingserviceFillPracticeLogResult) IsSetSuccess() bool {
+	return p.Success != nil
+}
+
+func (p *TrainingserviceFillPracticeLogResult) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("TrainingserviceFillPracticeLogResult(%+v)", *p)
+}
+
+var fieldIDToName_TrainingserviceFillPracticeLogResult = map[int16]string{
+	0: "success",
+}
+
+type TrainingserviceExportPracticeLogArgs struct {
+	Req *ExportPracticeLogReq `thrift:"req,1" frugal:"1,default,ExportPracticeLogReq" json:"req"`
+}
+
+func NewTrainingserviceExportPracticeLogArgs() *TrainingserviceExportPracticeLogArgs {
+	return &TrainingserviceExportPracticeLogArgs{}
+}
+
+func (p *TrainingserviceExportPracticeLogArgs) InitDefault() {
+}
+
+var TrainingserviceExportPracticeLogArgs_Req_DEFAULT *ExportPracticeLogReq
+
+func (p *TrainingserviceExportPracticeLogArgs) GetReq() (v *ExportPracticeLogReq) {
+	if !p.IsSetReq() {
+		return TrainingserviceExportPracticeLogArgs_Req_DEFAULT
+	}
+	return p.Req
+}
+func (p *TrainingserviceExportPracticeLogArgs) SetReq(val *ExportPracticeLogReq) {
+	p.Req = val
+}
+
+func (p *TrainingserviceExportPracticeLogArgs) IsSetReq() bool {
+	return p.Req != nil
+}
+
+func (p *TrainingserviceExportPracticeLogArgs) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("TrainingserviceExportPracticeLogArgs(%+v)", *p)
+}
+
+var fieldIDToName_TrainingserviceExportPracticeLogArgs = map[int16]string{
+	1: "req",
+}
+
+type TrainingserviceExportPracticeLogResult struct {
+	Success *ExportPracticeLogResp `thrift:"success,0,optional" frugal:"0,optional,ExportPracticeLogResp" json:"success,omitempty"`
+}
+
+func NewTrainingserviceExportPracticeLogResult() *TrainingserviceExportPracticeLogResult {
+	return &TrainingserviceExportPracticeLogResult{}
+}
+
+func (p *TrainingserviceExportPracticeLogResult) InitDefault() {
+}
+
+var TrainingserviceExportPracticeLogResult_Success_DEFAULT *ExportPracticeLogResp
+
+func (p *TrainingserviceExportPracticeLogResult) GetSuccess() (v *ExportPracticeLogResp) {
+	if !p.IsSetSuccess() {
+		return TrainingserviceExportPracticeLogResult_Success_DEFAULT
+	}
+	return p.Success
+}
+func (p *TrainingserviceExportPracticeLogResult) SetSuccess(x interface{}) {
+	p.Success = x.(*ExportPracticeLogResp)
+}
+
+func (p *TrainingserviceExportPracticeLogResult) IsSetSuccess() bool {
+	return p.Success != nil
+}
+
+func (p *TrainingserviceExportPracticeLogResult) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("TrainingserviceExportPracticeLogResult(%+v)", *p)
+}
+
+var fieldIDToName_TrainingserviceExportPracticeLogResult = map[int16]string{
 	0: "success",
 }
