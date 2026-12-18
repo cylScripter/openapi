@@ -6,6 +6,11 @@ import (
 	"github.com/cylScripter/openapi/training"
 )
 
+func DeleteTraninCourseFileUploadCase(ctx context.Context, req *training.DeleteTraninCourseFileUploadCaseReq, callOptions ...client.Option) (resp *training.DeleteTraninCourseFileUploadCaseResp, err error) {
+	clients := MustNewClient("training", callOptions...)
+	return clients.DeleteTraninCourseFileUploadCase(ctx, req)
+}
+
 func SubmitPracticeTalk(ctx context.Context, req *training.SubmitPracticeTalkReq, callOptions ...client.Option) (resp *training.SubmitPracticeTalkResp, err error) {
 	clients := MustNewClient("training", callOptions...)
 	return clients.SubmitPracticeTalk(ctx, req)
